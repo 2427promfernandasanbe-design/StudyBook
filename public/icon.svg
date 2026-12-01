@@ -1,0 +1,45 @@
+
+
+<svg
+  xmlns="https://i.pinimg.com/736x/e8/61/b2/e861b21f72d3957175060978d8b7c479.jpg"
+  width="512"
+  height="512"
+  viewBox="0 0 512 512">
+
+  <rect
+    width="512"
+    height="512"
+    rx="110"
+    fill="#800020"/>
+
+  <path
+    d="M90 125
+       Q175 95 256 145
+       Q337 95 422 125
+       L422 375
+       Q337 345 256 395
+       Q175 345 90 375 Z"
+    fill="#fff0e8"/>
+
+  <path
+    d="M256 145 V395"
+    stroke="#800020"
+    stroke-width="14"
+    fill="none"/>
+
+  <g
+    fill="none"
+    stroke="#800020"
+    stroke-width="13"
+    stroke-linecap="round">
+
+    <path d="M125 190 Q185 170 225 200"/>
+    <path d="M125 245 Q185 225 225 255"/>
+    <path d="M125 300 Q185 280 225 310"/>
+
+    <path d="M287 200 Q340 170 387 190"/>
+    <path d="M287 255 Q340 225 387 245"/>
+    <path d="M287 310 Q340 280 387 300"/>
+
+  </g>
+</svg>

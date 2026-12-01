@@ -1,0 +1,2347 @@
+!DOCTYPE html>
+<html < lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#760125">
+    <title>StudyBoook | CETIS 91</title>
+
+    <style>
+         :root {
+            --vino: #760125;
+            --vino2: #941b43;
+            --beige: #ebdeac;
+            --crema: #fff7e5;
+            --rosa: #c9859c;
+            --rosa-claro: #f3d5df;
+            --texto: #2b1119;
+            --blanco: #fff;
+            --gris: #647078;
+            --sombra: 0 12px 30px rgba(65, 0, 25, .14);
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            margin: 0;
+            background: var(--beige);
+            color: var(--texto);
+            font-family: "Trebuchet MS", Arial, sans-serif;
+        }
+        
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+        
+        button {
+            cursor: pointer;
+        }
+        
+        .topbar {
+            min-height: 72px;
+            background: var(--vino);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px clamp(16px, 4vw, 55px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 3px 12px #39001233;
+        }
+        
+        .brand {
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 4vw, 36px);
+            letter-spacing: 1px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        .nav {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav button {
+            background: transparent;
+            border: 0;
+            color: white;
+            padding: 10px 13px;
+            border-radius: 9px;
+            font-weight: 700;
+        }
+        
+        .nav button:hover {
+            background: #ffffff22;
+        }
+        
+        main {
+            min-height: calc(100vh - 130px);
+        }
+        
+        .page {
+            display: none;
+            max-width: 1180px;
+            margin: auto;
+            padding: 34px 22px 60px;
+        }
+        
+        .page.active {
+            display: block;
+            animation: appear .25s ease;
+        }
+        
+        @keyframes appear {
+            from {
+                opacity: .25;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: Georgia, "Times New Roman", serif;
+            color: var(--vino);
+        }
+        
+        h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin: 8px 0 18px;
+        }
+        
+        h2 {
+            font-size: clamp(25px, 4vw, 34px);
+        }
+        
+        p {
+            line-height: 1.65;
+        }
+        
+        .hero {
+            min-height: 510px;
+            border-radius: 0 0 34px 34px;
+            background: var(--crema);
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 30px;
+            padding: 55px clamp(20px, 6vw, 80px);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .hero:before,
+        .hero:after {
+            content: "";
+            position: absolute;
+            border-radius: 45%;
+            background: var(--rosa);
+            opacity: .7;
+            z-index: 0;
+        }
+        
+        .hero:before {
+            width: 260px;
+            height: 160px;
+            left: -90px;
+            top: -70px;
+        }
+        
+        .hero:after {
+            width: 280px;
+            height: 150px;
+            right: -90px;
+            bottom: -70px;
+        }
+        
+        .hero>* {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-copy p {
+            font-size: clamp(18px, 2vw, 23px);
+            max-width: 620px;
+        }
+        
+        .hero-art {
+            display: grid;
+            place-items: center;
+        }
+        
+        .logo-mark {
+            width: min(300px, 70vw);
+            aspect-ratio: 1;
+            border: 12px solid var(--vino);
+            border-radius: 28% 28% 30% 30%;
+            background: var(--rosa-claro);
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--vino);
+            box-shadow: var(--sombra);
+        }
+        
+        .logo-mark .cap {
+            font-size: 65px;
+        }
+        
+        .logo-mark strong {
+            font-family: Georgia, serif;
+            font-size: 37px;
+        }
+        
+        .logo-mark small {
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            background: var(--rosa);
+            color: #24000d;
+            font-weight: 800;
+            padding: 13px 25px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            transition: .2s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #d99caf;
+            transform: translateY(-2px);
+        }
+        
+        .btn.primary {
+            background: var(--vino);
+            color: white;
+        }
+        
+        .btn.primary:hover {
+            background: var(--vino2);
+        }
+        
+        .btn.outline {
+            background: transparent;
+            border: 2px solid var(--vino);
+            color: var(--vino);
+        }
+        
+        .btn.small {
+            padding: 9px 16px;
+            font-size: 14px;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 24px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin: 35px 0;
+        }
+        
+        .feature,
+        .card,
+        .panel {
+            background: var(--crema);
+            border-radius: 20px;
+            padding: 23px;
+            box-shadow: var(--sombra);
+        }
+        
+        .feature {
+            text-align: center;
+        }
+        
+        .feature .emoji {
+            font-size: 43px;
+            display: block;
+        }
+        
+        .feature h3 {
+            font-size: 20px;
+            margin: 8px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 35px 0 12px;
+        }
+        
+        .muted {
+            color: var(--gris);
+        }
+        
+        .form-wrap {
+            max-width: 720px;
+            margin: 25px auto;
+            background: var(--vino);
+            padding: clamp(22px, 4vw, 42px);
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            color: white;
+        }
+        
+        .form-wrap h1,
+        .form-wrap h2 {
+            color: white;
+            text-align: center;
+            margin-top: 0;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-bottom: 15px;
+        }
+        
+        .field.full {
+            grid-column: 1/-1;
+        }
+        
+        label {
+            font-weight: 800;
+        }
+        
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border: 2px solid transparent;
+            border-radius: 9px;
+            padding: 13px 14px;
+            background: var(--rosa-claro);
+            color: var(--texto);
+            outline: none;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: white;
+            box-shadow: 0 0 0 3px #ffffff30;
+        }
+        
+        textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+        
+        .form-wrap .hint {
+            color: #f8dfe7;
+            font-size: 13px;
+        }
+        
+        .form-wrap .btn {
+            width: 100%;
+            margin-top: 8px;
+        }
+        
+        .form-wrap a {
+            color: #ffe5ef;
+        }
+        
+        .notice {
+            padding: 13px 15px;
+            border-radius: 10px;
+            background: #fff2d5;
+            color: #542037;
+            margin: 15px 0;
+        }
+        
+        .error {
+            color: #ffd5dc;
+            font-size: 13px;
+            min-height: 18px;
+        }
+        
+        .terms {
+            max-width: 900px;
+            margin: auto;
+            background: var(--crema);
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: var(--sombra);
+        }
+        
+        .catalog-tools {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            margin: 22px 0;
+        }
+        
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+        
+        .course-card {
+            background: var(--vino);
+            color: white;
+            padding: 24px;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: var(--sombra);
+        }
+        
+        .course-card h3 {
+            color: white;
+            margin: 0;
+        }
+        
+        .course-card p {
+            margin: 0;
+            color: #f8e7ed;
+        }
+        
+        .pill {
+            display: inline-block;
+            background: var(--rosa-claro);
+            color: var(--vino);
+            border-radius: 30px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            align-self: flex-start;
+        }
+        
+        .course-card .btn {
+            align-self: flex-start;
+            margin-top: 10px;
+        }
+        
+        .table-wrap {
+            overflow-x: auto;
+            background: var(--vino);
+            padding: 12px;
+            border-radius: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: white;
+            min-width: 570px;
+        }
+        
+        th,
+        td {
+            border: 1px solid #c9859c;
+            padding: 13px;
+            text-align: left;
+        }
+        
+        th {
+            background: #5b001c;
+        }
+        
+        td button {
+            border: 0;
+            background: var(--rosa);
+            border-radius: 8px;
+            padding: 7px 10px;
+            color: #27000d;
+            font-weight: 700;
+        }
+        
+        .lesson-layout {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 22px;
+            align-items: start;
+        }
+        
+        .lesson-copy {
+            background: var(--vino);
+            color: white;
+            padding: 28px;
+            border-radius: 18px;
+        }
+        
+        .lesson-copy h2,
+        .lesson-copy h3 {
+            color: white;
+        }
+        
+        .lesson-side {
+            display: grid;
+            gap: 16px;
+        }
+        
+        .video-link {
+            display: block;
+            padding: 14px;
+            background: var(--rosa-claro);
+            color: var(--vino);
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        
+        .atom-box {
+            background: var(--crema);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--sombra);
+        }
+        
+        #atom {
+            width: min(280px, 75vw);
+            height: 280px;
+            margin: 10px auto;
+        }
+        
+        .orbita {
+            fill: none;
+            stroke: #d8b6a3;
+            stroke-width: 2;
+        }
+        
+        .electron-dot {
+            fill: #1685c5;
+        }
+        
+        .nucleo-proton {
+            fill: #d93650;
+        }
+        
+        .nucleo-neutron {
+            fill: #777;
+        }
+        
+        .controles {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .particle {
+            display: inline-block;
+            padding: 7px 10px;
+            border-radius: 9px;
+            margin: 5px;
+            font-weight: 800;
+        }
+        
+        .proton {
+            background: #f4b5b5;
+        }
+        
+        .neutron {
+            background: #ddd;
+        }
+        
+        .electron {
+            background: #b5d9f4;
+        }
+        
+        .atom-info {
+            background: #fff0d0;
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 14px;
+        }
+        
+        .quiz {
+            max-width: 850px;
+            margin: auto;
+        }
+        
+        .question {
+            background: var(--crema);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: var(--sombra);
+        }
+        
+        .question h3 {
+            margin: 0 0 12px;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+        }
+        
+        .option {
+            display: block;
+            padding: 9px 12px;
+            border-radius: 8px;
+            margin: 7px 0;
+            background: #f5e9cf;
+            cursor: pointer;
+        }
+        
+        .option input {
+            width: auto;
+            margin-right: 8px;
+        }
+        
+        .result {
+            background: var(--vino);
+            color: white;
+            padding: 22px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .result h2 {
+            color: white;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 8px;
+            font-size: 34px;
+            justify-content: center;
+        }
+        
+        .stars button {
+            border: 0;
+            background: none;
+            font-size: 34px;
+            color: #c5b9a0;
+            padding: 0;
+        }
+        
+        .stars button.selected {
+            color: #e2a900;
+        }
+        
+        footer {
+            background: var(--vino);
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+        
+        footer button {
+            background: none;
+            color: white;
+            border: 0;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media(max-width:800px) {
+            .hero,
+            .lesson-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-art {
+                order: -1;
+            }
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+            .catalog-tools,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .field.full {
+                grid-column: auto;
+            }
+        }
+        
+        @media(max-width:480px) {
+            .topbar {
+                align-items: flex-start;
+                gap: 8px;
+                flex-direction: column;
+            }
+            .nav {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .page {
+                padding: 22px 14px 40px;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .feature {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand" onclick="go('home')">STUDYBOOK</div>
+
+        <nav class="nav">
+            <button onclick="go('home')">Inicio</button>
+            <button onclick="go('register')">Registrarse</button>
+            <button onclick="go('login')">Iniciar sesión</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INICIO 1 -->
+        <section id="home" class="page active">
+
+            <div class="hero">
+                <div class="hero-copy">
+
+                    <span class="pill">CETIS 91 · Tu espacio de aprendizaje</span>
+
+                    <h1>Tu guía de estudios, siempre contigo.</h1>
+
+                    <p>
+                        Organiza tus materias, consulta temarios y practica lo aprendido con actividades pensadas para acompañarte durante el semestre.
+                    </p>
+
+                    <div class="actions">
+                        <button class="btn primary" onclick="go('welcome')">
+          Conoce qué puedes hacer →
+        </button>
+
+                        <button class="btn outline" onclick="go('register')">
+          Crear cuenta
+        </button>
+                    </div>
+
+                </div>
+
+                <div class="hero-art">
+                    <div class="logo-mark">
+                        <span class="cap">🎓</span>
+                        <strong>CETIS 91</strong>
+                        <small>STUDYBOOK</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h2>Aprender también puede ser divertido</h2>
+                <p class="muted">
+                    Todo lo que necesitas para organizar tu estudio en un solo lugar.
+                </p>
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature">
+                    <span class="emoji">📖</span>
+                    <h3>Guías de estudio</h3>
+                    <p>Repasa los temas de tus asignaturas.</p>
+                </article>
+
+                <article class="feature">
+                    <span class="emoji">📝</span>
+                    <h3>Temarios</h3>
+                    <p>Encuentra los contenidos por semestre.</p>
+                </article>
+
+                <article class="feature">
+                    <span class="emoji">📈</span>
+                    <h3>Mejora tu desempeño</h3>
+                    <p>Practica y revisa tus resultados.</p>
+                </article>
+
+                <article class="feature">
+                    <span class="emoji">🏆</span>
+                    <h3>Prepárate</h3>
+                    <p>Refuerza tus conocimientos antes del examen.</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- INICIO 2 -->
+        <section id="welcome" class="page">
+
+            <div class="hero">
+
+                <div class="hero-copy">
+                    <h1>¡Estudia, repasa y pasa ese examen!</h1>
+
+                    <p>
+                        En StudyBoook puedes explorar materias, revisar sus temas y poner a prueba lo que sabes. Elige una asignatura y comienza a aprender a tu ritmo.
+                    </p>
+
+                    <div class="actions">
+                        <button class="btn primary" onclick="go('register')">
+          Registrarme ahora
+        </button>
+
+                        <button class="btn outline" onclick="go('login')">
+          Ya tengo una cuenta
+        </button>
+                    </div>
+                </div>
+
+                <div class="hero-art">
+                    <div style="font-size:clamp(120px,25vw,220px)">📚</div>
+                </div>
+
+            </div>
+
+            <div class="feature-grid">
+
+                <article class="feature">
+                    <span class="emoji">🔎</span>
+                    <h3>Busca materias</h3>
+                    <p>Filtra por nombre, profesor o semestre.</p>
+                </article>
+
+                <article class="feature">
+                    <span class="emoji">🧠</span>
+                    <h3>Aprende jugando</h3>
+                    <p>Usa actividades interactivas.</p>
+                </article>
+
+                <article class="feature">
+                    <span class="emoji">🎯</span>
+                    <h3>Evalúate</h3>
+                    <p>Responde formularios y conoce tu puntuación.</p>
+                </article>
+
+                <article class="feature">
+                    <span class="emoji">💬</span>
+                    <h3>Comparte tu opinión</h3>
+                    <p>Califica el material y envía sugerencias.</p>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- REGISTRO -->
+        <section id="register" class="page">
+
+            <div class="form-wrap">
+                <h1>Crear cuenta</h1>
+
+                <p style="text-align:center">
+                    Completa tus datos para comenzar a utilizar StudyBoook.
+                </p>
+
+                <form id="registerForm" novalidate>
+
+                    <div class="form-grid">
+
+                        <div class="field full">
+                            <label for="regName">Nombre completo *</label>
+                            <input id="regName" autocomplete="name" placeholder="Escribe tu nombre y apellidos" required minlength="5">
+                        </div>
+
+                        <div class="field">
+                            <label for="regEmail">Correo electrónico *</label>
+                            <input id="regEmail" type="email" placeholder="ejemplo@correo.com" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="regControl">Número de control *</label>
+                            <input id="regControl" placeholder="Tu número de control" required maxlength="20">
+                        </div>
+
+                        <div class="field">
+                            <label for="regSemester">Semestre *</label>
+                            <select id="regSemester" required>
+            <option value="">Selecciona tu semestre</option>
+            <option>1.º semestre</option>
+            <option>2.º semestre</option>
+            <option>3.º semestre</option>
+            <option>4.º semestre</option>
+            <option>5.º semestre</option>
+            <option>6.º semestre</option>
+          </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="regGroup">Grupo</label>
+                            <input id="regGroup" placeholder="Ej. A, B, C...">
+                        </div>
+
+                        <div class="field full">
+                            <label for="regCareer">Especialidad / carrera</label>
+                            <input id="regCareer" placeholder="Escribe tu especialidad">
+                        </div>
+
+                        <div class="field">
+                            <label for="regPassword">Crear contraseña *</label>
+                            <input id="regPassword" type="password" minlength="8" maxlength="8" placeholder="8 caracteres" required>
+                            <span class="hint">
+            Tu contraseña debe tener exactamente 8 caracteres.
+          </span>
+                        </div>
+
+                        <div class="field">
+                            <label for="regConfirm">Confirmar contraseña *</label>
+                            <input id="regConfirm" type="password" maxlength="8" placeholder="Repite tu contraseña" required>
+                        </div>
+
+                    </div>
+
+                    <label style="display:flex;gap:9px;align-items:flex-start;font-weight:400;margin:12px 0">
+        <input id="acceptTerms" type="checkbox"
+          style="width:auto;margin-top:4px" required>
+        He leído y acepto los
+        <a href="#" onclick="go('terms');return false">
+          términos y condiciones
+        </a>.
+      </label>
+
+                    <div id="registerError" class="error"></div>
+
+                    <button class="btn" type="submit">
+        Crear cuenta y continuar
+      </button>
+
+                </form>
+
+                <p style="text-align:center">
+                    ¿Ya tienes cuenta?
+                    <a href="#" onclick="go('login');return false">
+        Inicia sesión
+      </a>
+                </p>
+
+            </div>
+        </section>
+
+        <!-- INICIO DE SESIÓN -->
+        <section id="login" class="page">
+
+            <div class="form-wrap" style="max-width:570px">
+
+                <h1>Iniciar sesión</h1>
+
+                <p style="text-align:center">
+                    Ingresa con tu número de control y contraseña.
+                </p>
+
+                <form id="loginForm" novalidate>
+
+                    <div class="field">
+                        <label for="loginControl">Número de control</label>
+                        <input id="loginControl" required placeholder="Número de control">
+                    </div>
+
+                    <div class="field">
+                        <label for="loginPassword">Contraseña</label>
+                        <input id="loginPassword" type="password" required placeholder="Tu contraseña">
+                    </div>
+
+                    <div id="loginError" class="error"></div>
+
+                    <button class="btn" type="submit">
+        Entrar a StudyBoook
+      </button>
+
+                </form>
+
+                <p style="text-align:center">
+                    ¿Todavía no tienes cuenta?
+                    <a href="#" onclick="go('register');return false">
+        Regístrate aquí
+      </a>
+                </p>
+
+            </div>
+        </section>
+
+        <!-- TÉRMINOS Y CONDICIONES -->
+        <section id="terms" class="page">
+
+            <h1 class="section-title">Términos y condiciones</h1>
+
+            <div class="terms">
+
+                <h3>1. Aceptación de los términos</h3>
+                <p>
+                    Al ingresar y utilizar StudyBoook, el usuario acepta cumplir las condiciones de uso. Si no está de acuerdo, deberá abstenerse de utilizar la aplicación.
+                </p>
+
+                <h3>2. Descripción de la aplicación</h3>
+                <p>
+                    StudyBoook es una aplicación educativa diseñada para apoyar a estudiantes del CETIS 91 mediante guías de estudio, temarios y materiales de apoyo académico.
+                </p>
+
+                <h3>3. Uso adecuado</h3>
+                <p>
+                    La plataforma debe utilizarse de manera responsable y con fines educativos. No se permite alterar su funcionamiento ni compartir contenido inapropiado.
+                </p>
+
+                <h3>4. Contenido educativo</h3>
+                <p>
+                    Los materiales sirven para reforzar el aprendizaje, pero no sustituyen las clases, tareas ni explicaciones de los profesores.
+                </p>
+
+                <h3>5. Responsabilidad del usuario</h3>
+                <p>
+                    Cada usuario es responsable del uso que haga de los materiales y deberá respetar los derechos de autor.
+                </p>
+
+                <h3>6. Privacidad y datos personales</h3>
+                <p>
+                    En esta demostración, los datos de registro se guardan únicamente en el almacenamiento local del navegador. No se envían a un servidor. No uses contraseñas reales o información sensible en esta versión de prueba.
+                </p>
+
+                <h3>7. Disponibilidad del servicio</h3>
+                <p>
+                    Pueden presentarse interrupciones por mantenimiento, actualizaciones o problemas técnicos.
+                </p>
+
+                <h3>8. Propiedad intelectual</h3>
+                <p>
+                    El nombre, diseño y elementos originales de StudyBoook pertenecen a sus respectivos creadores. Los materiales de terceros conservan los derechos de sus autores.
+                </p>
+
+                <h3>9. Modificaciones</h3>
+                <p>
+                    El contenido y funcionamiento de la aplicación podrán modificarse para mejorar la experiencia de los usuarios.
+                </p>
+
+                <h3>10. Uso académico</h3>
+                <p>
+                    StudyBoook es una herramienta complementaria. Su uso no garantiza calificaciones específicas; los resultados dependen del esfuerzo y dedicación de cada estudiante.
+                </p>
+
+                <h3>11. Contacto y sugerencias</h3>
+                <p>
+                    Los usuarios pueden compartir sugerencias mediante el formulario de opinión incluido en la aplicación.
+                </p>
+
+                <h3>12. Aceptación final</h3>
+                <p>
+                    Al marcar la casilla de aceptación durante el registro, el usuario confirma que ha leído y comprendido estas condiciones.
+                </p>
+
+                <button class="btn primary" onclick="go('register')">
+      Volver al registro
+    </button>
+
+            </div>
+        </section>
+
+        <!-- CATÁLOGO DE MATERIAS -->
+        <section id="catalog" class="page">
+
+            <h1>Materias y guías de estudio</h1>
+
+            <p>
+                Busca una materia o filtra por semestre y profesor.
+            </p>
+
+            <div class="catalog-tools">
+
+                <input id="searchCourse" placeholder="Buscar materia..." aria-label="Buscar materia">
+
+                <select id="filterSemester">
+      <option value="">Todos los semestres</option>
+      <option>1.º semestre</option>
+      <option>2.º semestre</option>
+      <option>3.º semestre</option>
+      <option>4.º semestre</option>
+      <option>5.º semestre</option>
+      <option>6.º semestre</option>
+    </select>
+
+                <select id="filterTeacher">
+      <option value="">Todos los profesores</option>
+      <option>David Candelaria</option>
+      <option>Liliana Ramírez</option>
+    </select>
+
+            </div>
+
+            <div id="courseGrid" class="course-grid"></div>
+
+            <div class="notice">
+                Contenido de muestra basado en las pantallas de StudyBoook. Puedes ampliar el catálogo con tus materias y temarios.
+            </div>
+
+        </section>
+
+        <!-- TEMARIO -->
+        <section id="syllabus" class="page">
+
+            <button class="btn outline small" onclick="go('catalog')">
+    ← Volver a materias
+  </button>
+
+            <h1 id="syllabusTitle">La materia y sus interacciones</h1>
+
+            <div class="table-wrap">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tema</th>
+                            <th>Subtema</th>
+                            <th>Descripción</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="syllabusRows"></tbody>
+                </table>
+
+            </div>
+
+            <p class="muted">
+                Selecciona un tema para consultar la explicación y las actividades disponibles.
+            </p>
+
+        </section>
+
+        <!-- DESCRIPCIÓN DE CLASE -->
+        <section id="classIntro" class="page">
+
+            <button class="btn outline small" onclick="go('syllabus')">
+    ← Volver al temario
+  </button>
+
+            <h1>La materia y sus interacciones</h1>
+
+            <div class="lesson-layout">
+
+                <article class="lesson-copy">
+
+                    <span class="pill">Clase de estudio</span>
+
+                    <h2>Clase: Estructura de la materia</h2>
+
+                    <p>
+                        ¿Alguna vez te has preguntado de qué están hechas las cosas que utilizas todos los días? Desde tu celular hasta el agua que bebes, ¡todo está formado por materia! En esta clase te convertirás en un pequeño científico y explorarás el mundo microscópico
+                        para descubrir cómo funcionan los átomos y las moléculas. Conocerás a los protones, neutrones y electrones, las pequeñas piezas que forman los átomos, y descubrirás cómo se combinan para crear diferentes elementos y sustancias.
+                        ¡Prepárate para descubrir que hasta los objetos más grandes comienzan con piezas diminutas!
+                    </p>
+
+                    <p>
+                        <strong>Objetivo de aprendizaje:</strong> Reconocer las partículas que forman los átomos, identificar sus características y comprender cómo se organizan para formar la materia que nos rodea.
+                    </p>
+
+                    <button class="btn" onclick="go('dynamic')">
+        Comenzar clase dinámica
+      </button>
+
+                </article>
+
+                <aside class="lesson-side">
+
+                    <div class="card">
+                        <div style="font-size:85px;text-align:center">⚛️</div>
+                        <h3>Explora el átomo</h3>
+                        <p>
+                            Modifica protones, neutrones y electrones en el modelo interactivo.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Comprueba lo aprendido</h3>
+                        <p>
+                            Al terminar la explicación podrás responder un formulario de práctica.
+                        </p>
+                        <button class="btn primary" onclick="go('quiz')">
+          Realizar formulario
+        </button>
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+
+        <!-- CLASE DINÁMICA -->
+        <section id="dynamic" class="page">
+
+            <button class="btn outline small" onclick="go('classIntro')">
+    ← Volver a la clase
+  </button>
+
+            <h1>¡Descubriendo los secretos de la materia!</h1>
+
+            <div class="lesson-copy" style="margin-bottom:22px">
+
+                <p>
+                    ¿Alguna vez te has preguntado de qué están hechas las cosas que utilizas todos los días? Desde tu celular hasta el agua que bebes, ¡todo está formado por materia! En esta clase explorarás el mundo microscópico para descubrir cómo funcionan los átomos
+                    y las moléculas. Conocerás los protones, neutrones y electrones, las pequeñas piezas que forman los átomos, y descubrirás cómo se combinan para crear diferentes elementos y sustancias. ¡Hasta los objetos más grandes comienzan con piezas
+                    diminutas!
+                </p>
+
+                <p>
+                    <strong>Objetivo de aprendizaje:</strong> Reconocer las partículas que forman los átomos, identificar sus características y comprender cómo se organizan para formar la materia que nos rodea.
+                </p>
+
+            </div>
+
+            <div class="lesson-layout">
+
+                <!-- SIMULADOR -->
+                <section class="atom-box">
+
+                    <h2>⚛️ Descubre el átomo</h2>
+
+                    <p>
+                        ¡Conviértete en científico! Modifica las partículas y observa qué sucede.
+                    </p>
+
+                    <div id="atom">
+
+                        <svg viewBox="0 0 280 280" width="100%" height="100%" role="img" aria-label="Modelo simplificado de un átomo">
+
+          <circle class="orbita" cx="140" cy="140" r="55"/>
+          <circle class="orbita" cx="140" cy="140" r="100"/>
+
+          <g id="nucleo"></g>
+          <g id="electrones"></g>
+
+        </svg>
+
+                    </div>
+
+                    <h3>Modifica las partículas</h3>
+
+                    <div class="controles">
+
+                        <div>
+                            <span class="particle proton">Protones (+)</span><br>
+
+                            <button class="btn primary small" onclick="changeParticle('p',-1)">−</button>
+
+                            <strong id="p">2</strong>
+
+                            <button class="btn primary small" onclick="changeParticle('p',1)">+</button>
+                        </div>
+
+                        <div>
+                            <span class="particle neutron">Neutrones (0)</span><br>
+
+                            <button class="btn primary small" onclick="changeParticle('n',-1)">−</button>
+
+                            <strong id="n">2</strong>
+
+                            <button class="btn primary small" onclick="changeParticle('n',1)">+</button>
+                        </div>
+
+                        <div>
+                            <span class="particle electron">Electrones (−)</span><br>
+
+                            <button class="btn primary small" onclick="changeParticle('e',-1)">−</button>
+
+                            <strong id="e">2</strong>
+
+                            <button class="btn primary small" onclick="changeParticle('e',1)">+</button>
+                        </div>
+
+                    </div>
+
+                    <div class="atom-info">
+
+                        <h3>Información del átomo</h3>
+
+                        <p id="elemento"></p>
+                        <p id="masa"></p>
+                        <p id="carga"></p>
+                        <p id="estadoAtom"></p>
+
+                    </div>
+
+                    <p>🔴 Protón · ⚫ Neutrón · 🔵 Electrón</p>
+
+                    <button class="btn outline" onclick="resetAtom()">
+        Reiniciar átomo
+      </button>
+
+                </section>
+
+                <!-- INFORMACIÓN Y VIDEOS -->
+                <aside>
+
+                    <div class="card">
+
+                        <h2>¿Qué hace cada partícula?</h2>
+
+                        <p>
+                            <strong style="color:#d93650">Protón:</strong> tiene carga positiva y se encuentra en el núcleo. Su cantidad identifica al elemento.
+                        </p>
+
+                        <p>
+                            <strong>Neutrón:</strong> no tiene carga eléctrica y también se encuentra en el núcleo.
+                        </p>
+
+                        <p>
+                            <strong style="color:#1685c5">Electrón:</strong> tiene carga negativa y se encuentra alrededor del núcleo.
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <h3>Videos para reforzar el tema</h3>
+
+                        <a class="video-link" href="https://www.youtube.com/results?search_query=que+es+un+atomo+protones+electrones+neutrones" target="_blank" rel="noopener">
+
+          ▶ ¿Qué es un átomo?
+        </a>
+
+                        <a class="video-link" href="https://www.youtube.com/results?search_query=como+calcular+protones+neutrones+y+electrones" target="_blank" rel="noopener">
+
+          ▶ Calcular protones, neutrones y electrones
+        </a>
+
+                        <p class="muted" style="font-size:13px">
+                            Los videos se abren en YouTube en una nueva pestaña.
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <h3>¿Listo para practicar?</h3>
+
+                        <p>
+                            Responde las preguntas y descubre cuánto aprendiste.
+                        </p>
+
+                        <button class="btn primary" onclick="go('quiz')">
+          Ir al formulario →
+        </button>
+
+                    </div>
+
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section id="quiz" class="page">
+
+            <button class="btn outline small" onclick="go('dynamic')">
+    ← Volver a la clase dinámica
+  </button>
+
+            <h1 class="section-title">Formulario de prueba</h1>
+
+            <p class="section-title">
+                Estructura de la materia · Selecciona una respuesta por pregunta.
+            </p>
+
+            <form id="quizForm" class="quiz">
+
+                <div id="questions"></div>
+
+                <button type="submit" class="btn primary">
+      Calificar mis respuestas
+    </button>
+
+                <button type="button" class="btn outline" onclick="resetQuiz()">
+      Reiniciar formulario
+    </button>
+
+            </form>
+
+            <div id="quizResult" class="result hidden" aria-live="polite"></div>
+
+        </section>
+
+        <!-- CALIFICACIÓN -->
+        <section id="rating" class="page">
+
+            <h1 class="section-title">¡Califica tu experiencia!</h1>
+
+            <div class="lesson-layout">
+
+                <div class="card">
+
+                    <div style="font-size:75px;text-align:center">📚</div>
+
+                    <h2>La materia y sus interacciones</h2>
+
+                    <p>
+                        Tu opinión nos ayuda a mejorar las guías y actividades de StudyBoook.
+                    </p>
+
+                    <label>¿Qué calificación le das a esta clase?</label>
+
+                    <div class="stars" id="stars">
+
+                        <button type="button" data-value="1">★</button>
+                        <button type="button" data-value="2">★</button>
+                        <button type="button" data-value="3">★</button>
+                        <button type="button" data-value="4">★</button>
+                        <button type="button" data-value="5">★</button>
+
+                    </div>
+
+                    <p id="starText" class="muted" style="text-align:center">
+                        Selecciona de 1 a 5 estrellas.
+                    </p>
+
+                </div>
+
+                <form id="feedbackForm" class="form-wrap" style="margin:0">
+
+                    <h2>Cuéntanos tu opinión</h2>
+
+                    <div class="field">
+
+                        <label for="feedbackType">Tipo de comentario</label>
+
+                        <select id="feedbackType">
+          <option>Sugerencia</option>
+          <option>Queja</option>
+          <option>Problema técnico</option>
+          <option>Comentario positivo</option>
+        </select>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="feedbackText">Tu opinión</label>
+
+                        <textarea id="feedbackText" required minlength="5" placeholder="¿Qué te gustó o qué podríamos mejorar?"></textarea>
+
+                    </div>
+
+                    <button class="btn" type="submit">
+        Enviar opinión
+      </button>
+
+                    <p id="feedbackMessage" class="hint" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+            <div class="section-title">
+
+                <button class="btn primary" onclick="go('catalog')">
+      Volver a las materias
+    </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+
+        <strong>StudyBoook · CETIS 91</strong>
+
+        <br>
+
+        <span>Tu aprendizaje, organizado en un solo lugar.</span>
+
+        <br>
+
+        <button onclick="go('terms')">
+    Términos y condiciones
+  </button>
+
+    </footer>
+
+
+    <script>
+        /* =====================================
+                   1. NAVEGACIÓN ENTRE PÁGINAS
+                ===================================== */
+
+        function go(id) {
+
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            const pagina = document.getElementById(id);
+
+            if (pagina) {
+                pagina.classList.add('active');
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        /* =====================================
+           2. REGISTRO DE USUARIOS
+        ===================================== */
+
+        const USER_KEY = 'studyboook_user_demo';
+
+        function getUser() {
+
+            try {
+                return JSON.parse(localStorage.getItem(USER_KEY));
+            } catch (error) {
+                return null;
+            }
+
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+
+            e.preventDefault();
+
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const control = document.getElementById('regControl').value.trim();
+            const semester = document.getElementById('regSemester').value;
+
+            const password = document.getElementById('regPassword').value;
+            const confirm = document.getElementById('regConfirm').value;
+
+            const error = document.getElementById('registerError');
+
+            error.textContent = '';
+
+            if (name.split(/\s+/).length < 2) {
+                error.textContent = 'Escribe tu nombre completo.';
+                return;
+            }
+
+            if (!email || !control || !semester) {
+                error.textContent = 'Completa todos los campos obligatorios.';
+                return;
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                error.textContent = 'Escribe un correo electrónico válido.';
+                return;
+            }
+
+            if (password.length !== 8) {
+                error.textContent = 'La contraseña debe tener exactamente 8 caracteres.';
+                return;
+            }
+
+            if (password !== confirm) {
+                error.textContent = 'Las contraseñas no coinciden.';
+                return;
+            }
+
+            if (!document.getElementById('acceptTerms').checked) {
+                error.textContent = 'Debes aceptar los términos y condiciones.';
+                return;
+            }
+
+            const user = {
+
+                name: name,
+                email: email,
+                control: control,
+                semester: semester,
+
+                group: document.getElementById('regGroup').value.trim(),
+
+                career: document.getElementById('regCareer').value.trim(),
+
+                password: password
+
+            };
+
+            localStorage.setItem(USER_KEY, JSON.stringify(user));
+
+            alert('¡Registro creado! Bienvenido/a a StudyBoook, ' + name);
+
+            this.reset();
+
+            go('catalog');
+
+        });
+
+        /* =====================================
+           3. INICIO DE SESIÓN
+        ===================================== */
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+
+            e.preventDefault();
+
+            const control = document.getElementById('loginControl').value.trim();
+
+            const password = document.getElementById('loginPassword').value;
+
+            const user = getUser();
+
+            const error = document.getElementById('loginError');
+
+            error.textContent = '';
+
+            if (!user) {
+
+                error.textContent = 'No hay una cuenta registrada. Regístrate primero.';
+
+                return;
+
+            }
+
+            if (control !== user.control || password !== user.password) {
+
+                error.textContent = 'Número de control o contraseña incorrectos.';
+
+                return;
+
+            }
+
+            alert('¡Hola, ' + user.name + '! Has iniciado sesión.');
+
+            this.reset();
+
+            go('catalog');
+
+        });
+
+        /* =====================================
+           4. CATÁLOGO DE MATERIAS
+        ===================================== */
+
+        const courses = [
+
+            {
+                name: 'La materia y sus interacciones',
+                semester: '1.º semestre',
+                teacher: 'David Candelaria',
+                description: 'Propiedades, estructura e interacciones de la materia.'
+            },
+
+            {
+                name: 'Implementa BD NoSQL',
+                semester: '3.º semestre',
+                teacher: 'Liliana Ramírez',
+                description: 'Introducción a bases de datos no relacionales.'
+            },
+
+            {
+                name: 'Estructura de la materia',
+                semester: '1.º semestre',
+                teacher: 'David Candelaria',
+                description: 'Átomos, moléculas y partículas subatómicas.'
+            }
+
+        ];
+
+        function renderCourses() {
+
+            const q = document.getElementById('searchCourse').value.toLowerCase();
+
+            const sem = document.getElementById('filterSemester').value;
+
+            const teacher = document.getElementById('filterTeacher').value;
+
+            const list = courses.filter(c =>
+
+                (c.name + ' ' + c.teacher + ' ' + c.description)
+                .toLowerCase().includes(q)
+
+                &&
+                (!sem || c.semester === sem)
+
+                &&
+                (!teacher || c.teacher === teacher)
+
+            );
+
+            const grid = document.getElementById('courseGrid');
+
+            if (list.length === 0) {
+
+                grid.innerHTML = '<div class="notice">No se encontraron materias con esos filtros.</div>';
+
+                return;
+
+            }
+
+            grid.innerHTML = list.map((c, i) => `
+
+    <article class="course-card">
+
+      <span class="pill">${c.semester}</span>
+
+      <h3>${c.name}</h3>
+
+      <p>Profesor: ${c.teacher}</p>
+
+      <p>${c.description}</p>
+
+      <button class="btn"
+        onclick="openCourse(${i})">
+
+        Ver temario →
+
+      </button>
+
+    </article>
+
+  `).join('');
+
+        }
+
+        document.getElementById('searchCourse')
+            .addEventListener('input', renderCourses);
+
+        document.getElementById('filterSemester')
+            .addEventListener('change', renderCourses);
+
+        document.getElementById('filterTeacher')
+            .addEventListener('change', renderCourses);
+
+        function openCourse(index) {
+
+            const visibleCourses = courses.filter(c => {
+
+                const q = document.getElementById('searchCourse').value.toLowerCase();
+
+                const sem = document.getElementById('filterSemester').value;
+
+                const teacher = document.getElementById('filterTeacher').value;
+
+                return (c.name + ' ' + c.teacher + ' ' + c.description)
+                    .toLowerCase().includes(q)
+
+                &&
+                (!sem || c.semester === sem)
+
+                &&
+                (!teacher || c.teacher === teacher);
+
+            });
+
+            const course = visibleCourses[index];
+
+            if (!course) return;
+
+            document.getElementById('syllabusTitle').textContent = course.name;
+
+            const topics = [
+
+                [
+                    'La materia',
+                    'Propiedades físicas y químicas',
+                    'Características que permiten identificar y diferenciar los materiales.'
+                ],
+
+                [
+                    'Estructura de la materia',
+                    'Átomos y moléculas',
+                    'Elementos que forman la materia y su organización.'
+                ],
+
+                [
+                    'Interacciones',
+                    'Fuerzas y energía',
+                    'Cómo interactúan los cuerpos mediante fuerzas y transferencias de energía.'
+                ],
+
+                [
+                    'Transformaciones',
+                    'Cambios físicos y químicos',
+                    'Modificaciones que experimenta la materia en diferentes procesos.'
+                ]
+
+            ];
+
+            document.getElementById('syllabusRows').innerHTML = topics.map(t => `
+
+    <tr>
+
+      <td>${t[0]}</td>
+
+      <td>${t[1]}</td>
+
+      <td>${t[2]}</td>
+
+      <td>
+        <button onclick="go('classIntro')">
+          Estudiar
+        </button>
+      </td>
+
+    </tr>
+
+  `).join('');
+
+            go('syllabus');
+
+        }
+
+        renderCourses();
+
+        /* =====================================
+           5. SIMULADOR INTERACTIVO DEL ÁTOMO
+        ===================================== */
+
+        let protones = 2;
+
+        let neutrones = 2;
+
+        let electrones = 2;
+
+        const elementos = [
+
+            '',
+
+            'Hidrógeno',
+
+            'Helio',
+
+            'Litio',
+
+            'Berilio',
+
+            'Boro',
+
+            'Carbono',
+
+            'Nitrógeno',
+
+            'Oxígeno',
+
+            'Flúor',
+
+            'Neón'
+
+        ];
+
+        function changeParticle(type, amount) {
+
+            if (type === 'p') {
+
+                protones = Math.max(1, Math.min(10, protones + amount));
+
+            }
+
+            if (type === 'n') {
+
+                neutrones = Math.max(0, Math.min(10, neutrones + amount));
+
+            }
+
+            if (type === 'e') {
+
+                electrones = Math.max(0, Math.min(10, electrones + amount));
+
+            }
+
+            updateAtom();
+
+        }
+
+        function updateAtom() {
+
+            document.getElementById('p').textContent = protones;
+
+            document.getElementById('n').textContent = neutrones;
+
+            document.getElementById('e').textContent = electrones;
+
+            const nucleus = document.getElementById('nucleo');
+
+            const electronsGroup = document.getElementById('electrones');
+
+            nucleus.innerHTML = '';
+
+            electronsGroup.innerHTML = '';
+
+            // Dibujar protones y neutrones
+
+            for (let i = 0; i < protones + neutrones; i++) {
+
+                const angle = i * 2.4;
+
+                const radius = 5 * Math.sqrt(i);
+
+                const x = 140 + Math.cos(angle) * radius;
+
+                const y = 140 + Math.sin(angle) * radius;
+
+                const circle = document.createElementNS(
+                    'http://www.w3.org/2000/svg',
+                    'circle'
+                );
+
+                circle.setAttribute('cx', x);
+
+                circle.setAttribute('cy', y);
+
+                circle.setAttribute('r', 9);
+
+                circle.setAttribute(
+                    'class',
+                    i < protones ? 'nucleo-proton' : 'nucleo-neutron'
+                );
+
+                nucleus.appendChild(circle);
+
+            }
+
+            // Dibujar electrones
+
+            for (let i = 0; i < electrones; i++) {
+
+                const radius = i < 2 ? 55 : 100;
+
+                const angle = (i % 2) * Math.PI + Math.floor(i / 2) * 0.5;
+
+                const circle = document.createElementNS(
+                    'http://www.w3.org/2000/svg',
+                    'circle'
+                );
+
+                circle.setAttribute(
+                    'cx',
+                    140 + Math.cos(angle) * radius
+                );
+
+                circle.setAttribute(
+                    'cy',
+                    140 + Math.sin(angle) * radius
+                );
+
+                circle.setAttribute('r', 6);
+
+                circle.setAttribute('class', 'electron-dot');
+
+                electronsGroup.appendChild(circle);
+
+            }
+
+            // Mostrar información del átomo
+
+            const charge = protones - electrones;
+
+            document.getElementById('elemento').textContent =
+
+                'Elemento: ' + elementos[protones];
+
+            document.getElementById('masa').textContent =
+
+                'Número másico: ' + (protones + neutrones);
+
+            document.getElementById('carga').textContent =
+
+                'Carga eléctrica: ' +
+
+                (charge === 0 ?
+                    'Neutra' :
+                    charge > 0 ?
+                    '+' + charge :
+                    charge);
+
+            document.getElementById('estadoAtom').textContent =
+
+                charge === 0
+
+                ?
+                'El átomo tiene igual número de protones y electrones.'
+
+            : 'El átomo tiene una carga neta ' +
+
+            (charge > 0 ? 'positiva.' : 'negativa.');
+
+        }
+
+        function resetAtom() {
+
+            protones = 2;
+
+            neutrones = 2;
+
+            electrones = 2;
+
+            updateAtom();
+
+        }
+
+        updateAtom();
+
+        /* =====================================
+           6. FORMULARIO DE PREGUNTAS
+        ===================================== */
+
+        const quizData = [
+
+            {
+                q: '¿Qué es un átomo?',
+
+                a: [
+                    'La unidad básica que forma la materia.',
+                    'Una forma de energía.',
+                    'Un tipo de mezcla.'
+                ],
+
+                correct: 0,
+
+                why: 'El átomo es la unidad básica de un elemento químico.'
+            },
+
+            {
+                q: '¿Qué partículas se encuentran dentro del núcleo?',
+
+                a: [
+                    'Electrones y moléculas.',
+                    'Protones y neutrones.',
+                    'Átomos y células.'
+                ],
+
+                correct: 1,
+
+                why: 'El núcleo contiene protones y neutrones.'
+            },
+
+            {
+                q: '¿Qué carga eléctrica tiene un protón?',
+
+                a: [
+                    'Negativa.',
+                    'Neutra.',
+                    'Positiva.'
+                ],
+
+                correct: 2,
+
+                why: 'Los protones tienen carga positiva.'
+            },
+
+            {
+                q: '¿Qué carga tiene un electrón?',
+
+                a: [
+                    'Negativa.',
+                    'Positiva.',
+                    'No tiene carga.'
+                ],
+
+                correct: 0,
+
+                why: 'Los electrones tienen carga negativa.'
+            },
+
+            {
+                q: '¿Qué partícula no tiene carga eléctrica?',
+
+                a: [
+                    'Protón.',
+                    'Neutrón.',
+                    'Electrón.'
+                ],
+
+                correct: 1,
+
+                why: 'El neutrón es eléctricamente neutro.'
+            },
+
+            {
+                q: '¿Dónde se encuentran principalmente los electrones?',
+
+                a: [
+                    'En el núcleo.',
+                    'Alrededor del núcleo.',
+                    'Dentro de los protones.'
+                ],
+
+                correct: 1,
+
+                why: 'Los electrones se encuentran alrededor del núcleo.'
+            },
+
+            {
+                q: '¿Qué determina la identidad de un elemento?',
+
+                a: [
+                    'La cantidad de protones.',
+                    'La cantidad de moléculas.',
+                    'El tamaño del átomo.'
+                ],
+
+                correct: 0,
+
+                why: 'El número de protones, llamado número atómico, identifica al elemento.'
+            },
+
+            {
+                q: '¿Qué se obtiene al sumar protones y neutrones?',
+
+                a: [
+                    'La carga eléctrica.',
+                    'El número másico.',
+                    'El número de electrones.'
+                ],
+
+                correct: 1,
+
+                why: 'El número másico es la suma de protones y neutrones.'
+            }
+
+        ];
+
+        function renderQuiz() {
+
+            document.getElementById('questions').innerHTML =
+
+                quizData.map((q, i) => `
+
+      <article class="question">
+
+        <h3>${i + 1}. ${q.q}</h3>
+
+        ${q.a.map((a, j) => `
+
+          <label class="option">
+
+            <input type="radio"
+              name="q${i}"
+              value="${j}"
+              required>
+
+            ${String.fromCharCode(65 + j)}) ${a}
+
+          </label>
+
+        `).join('')}
+
+        <p class="muted hidden" id="why${i}"></p>
+
+      </article>
+
+    `).join('');
+
+}
+
+renderQuiz();
+
+document.getElementById('quizForm').addEventListener('submit', function(e) {
+
+  e.preventDefault();
+
+  let score = 0;
+
+  quizData.forEach((q, i) => {
+
+    const chosen = document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+
+    const explanation = document.getElementById('why' + i);
+
+    explanation.classList.remove('hidden');
+
+    if (chosen && Number(chosen.value) === q.correct) {
+
+      score++;
+
+      explanation.textContent = '✓ ¡Correcto! ' + q.why;
+
+      explanation.style.color = '#187343';
+
+    } else {
+
+      explanation.textContent =
+        'Respuesta correcta: ' + q.a[q.correct] + '. ' + q.why;
+
+      explanation.style.color = '#a11b3e';
+
+    }
+
+  });
+
+  const percent = Math.round(score / quizData.length * 100);
+
+  const result = document.getElementById('quizResult');
+
+  result.classList.remove('hidden');
+
+  result.innerHTML = `
+
+    <h2>Obtuviste ${score} de ${quizData.length} respuestas correctas</h2>
+
+    <p>Tu resultado es ${percent}%.</p>
+
+    <p>
+
+      ${percent >= 80
+        ? '¡Excelente trabajo! Sigue así.'
+        : percent >= 60
+          ? '¡Vas por buen camino! Repasa las respuestas para mejorar.'
+          : 'No te desanimes. Vuelve a revisar la clase y prueba otra vez.'
+      }
+
+    </p>
+
+    <button class="btn" type="button" onclick="go('rating')">
+
+      Continuar →
+
+    </button>
+
+  `;
+
+  result.scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
+
+});
+
+function resetQuiz() {
+
+  document.getElementById('quizForm').reset();
+
+  document.getElementById('quizResult').classList.add('hidden');
+
+  quizData.forEach((q, i) => {
+
+    document.getElementById('why' + i).classList.add('hidden');
+
+  });
+
+}
+
+/* =====================================
+   7. CALIFICACIÓN CON ESTRELLAS
+===================================== */
+
+let rating = 0;
+
+document.querySelectorAll('#stars button').forEach(btn => {
+
+  btn.addEventListener('click', () => {
+
+    rating = Number(btn.dataset.value);
+
+    document.querySelectorAll('#stars button').forEach(b => {
+
+      b.classList.toggle(
+        'selected',
+        Number(b.dataset.value) <= rating
+      );
+
+    });
+
+    document.getElementById('starText').textContent =
+
+      'Tu calificación: ' + rating + ' de 5 estrellas.';
+
+  });
+
+});
+
+/* =====================================
+   8. OPINIONES DE LOS USUARIOS
+===================================== */
+
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+
+  e.preventDefault();
+
+  if (!rating) {
+
+    document.getElementById('feedbackMessage').textContent =
+
+      'Selecciona una calificación con estrellas antes de enviar.';
+
+    return;
+
+  }
+
+  const feedback = {
+
+    rating: rating,
+
+    type: document.getElementById('feedbackType').value,
+
+    text: document.getElementById('feedbackText').value.trim(),
+
+    date: new Date().toISOString()
+
+  };
+
+  const all = JSON.parse(
+    localStorage.getItem('studyboook_feedback') || '[]'
+  );
+
+  all.push(feedback);
+
+  localStorage.setItem(
+    'studyboook_feedback',
+    JSON.stringify(all)
+  );
+
+  document.getElementById('feedbackMessage').textContent =
+
+    '¡Gracias! Tu opinión quedó guardada en este navegador.';
+
+  this.reset();
+
+  rating = 0;
+
+  document.querySelectorAll('#stars button').forEach(b => {
+
+    b.classList.remove('selected');
+
+  });
+
+  document.getElementById('starText').textContent =
+
+    'Selecciona de 1 a 5 estrellas.';
+
+});
+    </script>
+
+</body>
+
+</html>
